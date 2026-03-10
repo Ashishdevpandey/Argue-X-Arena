@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARGUE X ARENA</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header>
+        <h1 class="glitch" data-text="ARGUE X ARENA">ARGUE X ARENA</h1>
+        <div id="topic-display">Waiting for input...</div>
+    </header>
+
+    <main>
+        <div class="debate-container">
+            <div id="vector-panel" class="debater-window">
+                <div class="window-header red">
+                    <span class="status-dot"></span> VECTOR: THE CYNICAL REALIST
+                </div>
+                <div id="vector-content" class="content-area"></div>
+            </div>
+
+            <div class="center-stage">
+                <div class="tension-meter">
+                    <div id="tension-fill"></div>
+                </div>
+                <div class="vs-badge">VS</div>
+            </div>
+
+            <div id="nova-panel" class="debater-window">
+                <div class="window-header cyan">
+                    <span class="status-dot"></span> NOVA: THE TECHNO-VISIONARY
+                </div>
+                <div id="nova-content" class="content-area"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="input-bar">
+        <select id="provider-select" title="Select AI Provider">
+            <option value="groq" selected>Groq (Default)</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="claude">Anthropic Claude</option>
+        </select>
+        <input type="password" id="api-key-input" placeholder="Your API Key (Optional for Groq)">
+        <input type="text" id="topic-input" placeholder="Give them a topic to fight over...">
+        <input type="number" id="turns-input" placeholder="Turns (e.g., 10)" min="1" max="50">
+        <button id="start-btn">IGNITE DEBATE</button>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+:root {
+    --bg-dark: #0a0a0c;
+    --red: #ff4757;
+    --cyan: #00d2d3;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg-dark);
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0a0a0c 100%);
+    z-index: -1;
+}
+
+header {
+    padding: 2rem;
+    text-align: center;
+}
+
+.glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    color: white;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+#topic-display {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    letter-spacing: 0.2rem;
+}
+
+.debate-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    gap: 3rem;
+}
+
+.debater-window {
+    width: 40%;
+    height: 60vh;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.debater-window:hover {
+    transform: translateY(-5px);
+}
+
+.window-header {
+    padding: 1rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.red { color: var(--red); border-left: 4px solid var(--red); }
+.cyan { color: var(--cyan); border-left: 4px solid var(--cyan); }
+
+.status-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.content-area {
+    padding: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.msg-block {
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+.system {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 1rem;
+    color: #ff9f43;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.center-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tension-meter {
+    width: 60px; height: 300px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+#tension-fill {
+    position: absolute;
+    bottom: 0; width: 100%; height: 50%;
+    background: linear-gradient(0deg, var(--cyan) 0%, var(--red) 100%);
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    transition: height 1s ease;
+}
+
+.vs-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    opacity: 0.3;
+}
+
+.input-bar {
+    padding: 2rem;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+#topic-input {
+    width: 500px;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+}
+
+#turns-input, #provider-select {
+    width: 150px;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    text-align: center;
+}
+
+#provider-select {
+    width: 200px;
+    cursor: pointer;
+}
+
+#provider-select option {
+    background: var(--bg-dark);
+    color: white;
+}
+
+#api-key-input {
+    width: 300px;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+}
+
+#start-btn {
+    padding: 1rem 2rem;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#start-btn:hover {
+    background: var(--cyan);
+    transform: scale(1.05);
+}
