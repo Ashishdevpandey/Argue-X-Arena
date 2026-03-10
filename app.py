@@ -36,6 +36,12 @@ async def read_index():
     from fastapi.responses import FileResponse
     return FileResponse("static/index.html")
 
+@app.get("/health")
+async def check_health():
+    """Endpoint to check server health and database connection status."""
+    db_status = "Connected ✅" if supabase else "Not Connected ❌ (Missing SUPABASE_URL or SUPABASE_KEY)"
+    return {"server": "running", "database": db_status}
+
 @app.post("/debate/start")
 async def start_debate(data: dict):
     topic = data.get("topic", "The Inevitability of AI Overlords")
