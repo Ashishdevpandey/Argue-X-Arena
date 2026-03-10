@@ -1,5 +1,9 @@
 # Argue X Arena
 
+<div align="center">
+  <img src="static/logo.png" alt="Argue X Arena Logo" width="600">
+</div>
+
 Argue X Arena is a real-time web application that simulates head-to-head debates between two distinct AI personas. Instead of answering user queries, the AIs argue against each other over a single given topic, trading points and counters back and forth until a set limit is reached.
 
 ## How it Works
